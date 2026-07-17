@@ -50,7 +50,7 @@ earlycon=sbi nokaslr";
             d-cache-sets     = <64>;
             d-cache-block-size = <64>;
 
-            interrupt-controller {
+            cpu0_intc: interrupt-controller {
                 #interrupt-cells = <1>;
                 compatible       = "riscv,cpu-intc";
                 interrupt-controller;
@@ -94,7 +94,7 @@ earlycon=sbi nokaslr";
         };
 
         // ── PLIC (Platform-Level Interrupt Controller) ────────────────────────
-        plic@c000000 {
+        plic: plic@c000000 {
             #address-cells    = <0>;
             #interrupt-cells  = <1>;
             compatible        = "sifive,plic-1.0.0";
@@ -107,7 +107,7 @@ earlycon=sbi nokaslr";
         // ── CVA6 internal UART (APB UART NS16550-compatible) ──────────────────
         // This is the UART inside corev_apu, not the PS UART.
         // Used as primary Linux console via OpenSBI + U-Boot.
-        uart@10000000 {
+        uart0: uart@10000000 {
             compatible  = "ns16550a";
             reg         = <0x0 0x10000000 0x0 0x1000>;
             clock-frequency = <50000000>;
